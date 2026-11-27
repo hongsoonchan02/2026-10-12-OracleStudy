@@ -50,7 +50,7 @@ public class EmpDAO {
 			dao = new EmpDAO();
 		}
 		return dao;
-	}
+	}  
 	// -------------------------- 모든 DAO의 공통 사항
 	// DAO는 테이블당 한개씩 만든다 => 재사용  
 	// 5. 기능 => EmpVO : 사원 한명
