@@ -16,7 +16,7 @@ public class EmpDAO {
 	// URL
 	private final String URL = "jdbc:oracle:thin:@localhost:1521:XE";
 	// 메모리 한개 사용 => 메모리 정략 / 일관성 => 싱글턴 방식
-	private static EmpDAO dao;
+	private static EmpDAO dao;  
 	
 	// 1. 드라이버 등록
 	public EmpDAO() {
