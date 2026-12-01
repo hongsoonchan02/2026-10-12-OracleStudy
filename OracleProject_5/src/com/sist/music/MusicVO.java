@@ -10,7 +10,7 @@ import lombok.Data;
 	ALBUM         VARCHAR2(2000) 
 	POSTER        VARCHAR2(300)  
 	STATE         VARCHAR2(10)   
-	IDCREMMENT    NUMBER         
+	IDCREMMENT    NUMBER               
 	KEY           VARCHAR2(50)  
  */
 @Data
