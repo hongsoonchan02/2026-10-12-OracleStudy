@@ -255,3 +255,45 @@ WHERE EXISTS (SELECT 1 FROM orders o
   IS '직원 정보 테이블';
   ```
 </details>
+
+
+<details>
+  <summary><h2>DML(데이터 조작어)</h2></summary>
+
+  - 테이블에 저장된 데이터를 입력, 수정, 삭제한다.
+
+#### INSERT (입력)
+- 데이터 추가
+```sql
+INSERT INTO member(member_id, name)
+VALUES(1, '홍길동');
+```
+--------------
+#### UPDATE (수정)
+- 데이터 변경
+```sql
+UPDATE member
+SET name = '김철수'
+WHERE member_id = 1;
+```
+---------------
+#### DELETE (삭제)
+- 데이터 삭제
+```sql
+DELETE FROM member
+WHERE member_id = 1;
+```
+---------------
+#### MERGE (병합)
+- 있으면 수정, 없으면 추가
+```sql
+MERGE INTO member m
+USING (SELECT 1 ID
+  FROM DUAL) S
+  ON (m.id = s.id)
+  WHEN MATCHED THEN
+    UPDATE SET NAME = S.NAME
+  WHEN NOT MATCHED THEN
+    INSERT VALUES(1, '이순신');
+```
+</details>
