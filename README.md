@@ -1,5 +1,5 @@
 <details>
-  <summary><h2>데이터 조작어 - 검색</h2></summary>
+  <summary><h2>SELECT문</h2></summary>
 
 ### SELECT 문 문법
 
@@ -122,4 +122,136 @@ SELECT d.dname, e.ename
 FROM   dept d, emp e
 WHERE  d.deptno = e.deptno(+);
 ```
+
+#### 서브쿼리(SubQuery)
+- SQL문장 안에 있는 또 다른 SELECT 문장이다
+- 필요한 기준값이나 데이터 집합을 먼저 구해서 사용하는 방법이다.
+----------------------
+- 서브쿼리의 종류
+| 종류 | 특징 | 주요 키워드 |
+| :--- | :--- | :--- |
+| **단일 행** | 결과가 1행 | `=`, `>`, `<` |
+| **다중 행** | 결과가 여러 행 | `IN`, `ANY`, `ALL` |
+| **스칼라** | 단일 값 반환 | `SELECT` 절 |
+| **인라인 뷰** | 임시 테이블 | `FROM` 절 |
+| **상관** | 메인 쿼리 참조 | `e.deptno` |
+| **EXISTS** | 존재 여부 확인 | `EXISTS` |
+-----------
+1. 단일 행 서브쿼리
+- 결과가 하나의 행일 때
+```sql
+-- 전체 평균 급여보다 높은 직원
+SELECT ename, sal
+FROM emp
+WHERE sal > (SELECT AVG(sal)
+             FROM emp);
+```
+------------------
+2. 다중 행 서브쿼리
+- 결과가 여러 행일 때
+```sql
+-- 10번 또는 20번 부서 직원
+SELECT ename, deptno
+FROM emp
+WHERE deptno IN(SELECT deptno FROM dept
+                WHERE deptno IN (10, 20));
+```
+--------------
+3. 스칼라 서브쿼리
+- SELECT절에서 단일 값 반환
+```sql
+-- 직원과 부서명 조회
+SELECT e.name,
+       (SELECT dname FROM dept d
+        WHERE d.deptno = e.deptno) AS dname
+FROM emp e;
+```
+-------------------
+4. 인라인 뷰
+- FROM 절에 서브쿼리 사용
+```sql
+-- 부서별 평균 급여가 2000 이상인 부서
+SELECT deptno, avg_sal
+       (SELECT deptno, AVG(sal) avg_sal
+        FROM emp GROUP BY deptno) A
+WHERE avg_sal >= 2000;
+```
+--------------
+5. 상관 서브쿼리
+- 메인 쿼리의 컬럼을 참조할 때
+```sql
+-- 각 부서의 평균보다 높은 직원
+SELECT ename, deptno, sal
+FROM emp e
+WHERE sal > (SELECT AVG(sal)
+             FROM emp WHERE deptno = e.deptno();
+```
+--------
+6. EXISTS / NOT EXISTS
+- 데이터 존재 여부 확인
+```sql
+-- 주문 이력이 있는 회원
+SELECT m.member_id, m.name
+FROM member m
+WHERE EXISTS (SELECT 1 FROM orders o
+              WHERE o.member_id = m.member_id);
+```
+</details>
+
+<details>
+  <summary><h2>DDL(데이터 정의어)</h2></summary>
+  
+  - 테이블, 뷰, 인덱스 등 데이터베이스 객체를 생성*변경*삭제하는 명령어
+
+  ---------------
+  
+  1. CREATE - 객체 생성
+  - 테이블, 뷰, 인덱스 등을 생성
+  ```sql
+  CREATE TABLE emp (
+    empno  NUMBER PRIMARY KEY,
+    ename  VARCHAR2(50),
+    deptno  NUMBER,
+    sal   NUMBER
+  );
+  ```
+  --------------
+  2. ALTER - 객체 변경
+  - 테이블 구조 수정
+    1) ADD -> 컬럼 추가
+    2) MODIFY -> 컬럼 변경 => 크기
+    3) DROP -> 컬럼 삭제
+  ```sql
+  -- 1. 추가
+  ALTER TABLE student ADD eng NUMBER(3);
+  -- 2. 수정
+  ALTER TABLE student MODIFY name VARCHAR2(51);
+  -- 3. 필요없는 컬럼 지우기
+  ALTER TABLE student DROP COLUMN address;
+  ```
+  ----------
+  3. DROP - 객체 삭제
+  - 테이블, 뷰, 인덱스 삭제
+  ```sql
+  DROP TABLE emp;
+  ```
+  -------
+  4. TRUNCATE - 데이터 초기화
+  - 테이블의 모든 데이터 삭제
+  ```sql
+  TRUNCATE TABLE emp;
+  ```
+  ------------
+  5. RENAME - 이름 변경
+  - 테이블 컬럼 등의 이름 변경
+  ```sql
+  RENAME emp TO employee;
+  ```
+  --------
+  6. COMMENT - 주석 추가
+  - 객체에 설명을 추가
+  ```sql
+  COMMENT ON TABLE emp
+  IS '직원 정보 테이블';
+  ```
 </details>
