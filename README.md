@@ -297,3 +297,84 @@ USING (SELECT 1 ID
     INSERT VALUES(1, '이순신');
 ```
 </details>
+
+<details>
+  <summary><h2>VIEW, SEQUENCE, SYNONYM</h2></summary>
+
+  #### VIEW
+  - SELECT 문을 저장한 가상 테이블이다.
+  - VIEW의 데이터를 추가, 수정, 삭제를 하면 원본도 영향을 받는다.
+  - WITH CHECK OPTION은 DML 사용이 가능하다.
+  - WITH READ ONLY는 읽기 전용 DML 사용 불가능
+
+1. 뷰 생성
+```sql
+CREATE VIEW v_emp
+AS
+  SELECT * FROM emp;
+
+CREATE VIEW v_emp
+AS
+  SELECT * FROM emp WITH READ ONLY; -> DML 사용 불가능
+```
+
+2. 뷰 삭제
+```sql
+DROP VIEW v_emp;
+```
+
+3. 뷰 덮어쓰기
+```sql
+-- CREATE OR REPLACE : 없는 경우 생성, 있는 경우에는 덮어쓴다.
+CREATE OR REPLACE VIEW v_emp
+AS
+  SELECT empno, ename, sal, hiredate, job, deptno, comm FROM emp;
+```
+- 단순뷰 : 한개의 테이블 기반 => 특정 컬럼이나 행만 조회
+- 복합뷰 : JOIN, GROUP BY, SUBQUERY => 여러개 테이블 통합
+- 인라인 뷰 : FROM절 서브쿼리 = 임시 테이블
+
+#### SEQUENCE
+- 숫자를 자동으로 생성하는 객체이다.
+- 주로 기본키(PK) 자동 생성에 사용한다.
+-----------
+문법
+``` sql
+CREATE SEQUENCE 시퀀스명
+                -------- 중복 불가, user_sequences는 대문자로 확인 / table명_컬럼명_seq
+START WITH 시작값
+INCREMENT BY 증가값
+MINVALUE 최소값
+MAXVALUE 최대값 ---- 지정이 안되면 무한대
+CYCLE : NOCYCLE = 최대값 도달 후 다시 시작 : 최대값 도달 후 오류
+CACHE : NOCACHE = 시퀀스 번호를 메모리에 미리 저장 : 미리 저장하지 않고 사용
+```
+-------
+변경
+```sql
+ALTER SEQUENCE table_컬럼명_seq
+INCREMENT BY 1;
+-- START WITH는 변경이 불가능
+-- 삭제 DROP
+```
+#### SYNONYM
+
+- 객체의 별명(다른 테이블을 쉽게 참조)
+- 테이블이 긴 경우 / 보안에 사용
+- 관리자 계정이 권한 있음 사용자 계정엔 권한이 없음
+- PRIVATE SYNONYM : 개인 동의어 / 생성한 사용자만 사용 가능
+- PUBLIC SYNONYM : 공통 동의어 모든 사용자가 사용이 가능
+--------------------
+문법
+```sql
+CREATE SYNONYM : 개인 동의어
+CREATE PUBLIC SYNONYM : 공통 동의어
+CREATE OR REPLACE SYNONYM : 수정
+DROP SYNONYM : 개인 동의어 삭제
+DROP PUBLIC SYNONYM : 공통 동의어 삭제
+GRANT CREATE SYNONYM : 개인 동의어 권한 부여
+GRANT CREATE PUBLIC SYNONYM : 공통 동의어 권한 부여
+USER_SYNONYMS PRIVATE 동의어(개인 동의어)
+ALL_SYNONYMS : 접속 가능한 동의어 확인
+```
+</details>
