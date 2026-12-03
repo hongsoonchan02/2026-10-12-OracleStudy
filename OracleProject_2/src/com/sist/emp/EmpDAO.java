@@ -44,7 +44,7 @@ public class EmpDAO {
 		}
 	}
 	
-	// 3. 오라클 해제
+	// 3. 오라클 해제  
 	public void disConnection() {
 		try {
 			if(ps != null) ps.close();
