@@ -378,3 +378,53 @@ USER_SYNONYMS PRIVATE 동의어(개인 동의어)
 ALL_SYNONYMS : 접속 가능한 동의어 확인
 ```
 </details>
+
+<details>
+  <summary><h2>Index</h2></summary>
+
+- 검색할 데이터가 전체의 일부일 때 사용한다.
+- WHERE, JOIN, ORDER BY, 범위 검색
+- 데이터가 적거나 검색 결과가 너무 많으면 비효율적일 수 있다.
+-------
+
+1. 인덱스 종류
+- B-Tree : 일반 검색, 범위 검색
+- Unique : 중복 키 불가
+- Composite : 여러 컬럼 결합
+- Bitmap : 값이 적은 컬럼, 분석에 적합
+- Function-Based : 함수 결과 인덱싱
+- Reverse Key : 순차 키 분산
+--------------
+
+2. 인덱스 생성 방법
+- 기본 인덱스
+```sql
+CREATE INDEX idx_emp_ename
+ON emp(ename);
+```
+
+- 복합 인덱스
+```sql
+CREATE INDEX idx_emp_dept_sal
+ON emp(deptno, sal);
+```
+
+- 비트맵 인덱스
+```sql
+CREATE BITMAP INDEX idx_emp_job
+ON emp(job);
+```
+
+- 함수 기반 인덱스
+```sql
+CREATE INDEX idx_emp_upper
+ON emp(UPPER(ename));
+```
+
+- 내림차순 인덱스
+```sql
+CREATE INDEX idx_emp_sal_desc
+ON emp(sal DESC);
+```
+
+</details>
