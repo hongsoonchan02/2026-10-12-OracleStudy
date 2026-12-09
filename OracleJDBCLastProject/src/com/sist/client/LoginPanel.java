@@ -49,7 +49,7 @@ public class LoginPanel extends JPanel{
     	
     	JPanel p=new JPanel();
     	p.add(loginBtn);
-    	p.add(cancelBtn);
+    	p.add(cancelBtn);  
     	p.setOpaque(false);
     	p.setBounds(10, 95, 265, 35);
     	add(p);
