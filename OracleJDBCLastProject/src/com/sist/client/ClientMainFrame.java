@@ -9,6 +9,7 @@ import javax.swing.UIManager;
 public class ClientMainFrame extends JFrame implements ActionListener {
 
 	MenuPanel mp = new MenuPanel();
+//	LoginPanel login = new LoginPanel();
 	ControllerPanel cp = new ControllerPanel(); // 화면 변경 <jsp:include> 
 	
 	public ClientMainFrame() {
@@ -24,8 +25,13 @@ public class ClientMainFrame extends JFrame implements ActionListener {
 		setDefaultCloseOperation(EXIT_ON_CLOSE);
 		
 		mp.b1.addActionListener(this);
+		mp.b2.addActionListener(this);
 		mp.b3.addActionListener(this);
 		mp.b4.addActionListener(this);
+		
+//		login.cancelBtn.addActionListener(this);
+//		login.joinBtn.addActionListener(this);
+//		login.loginBtn.addActionListener(this);
 	}
 	
 	public static void main(String[] args) {
@@ -44,11 +50,19 @@ public class ClientMainFrame extends JFrame implements ActionListener {
 		// TODO Auto-generated method stub
 		if(e.getSource() == mp.b1) {
 			cp.card.show(cp, "HOME");
+		} else if(e.getSource() == mp.b2) {
+			cp.card.show(cp, "JOIN");
 		} else if(e.getSource() == mp.b3) {
 			cp.card.show(cp, "FOODFIND");
 		} else if(e.getSource() == mp.b4) {
 			cp.card.show(cp, "RECIPE");
-		}
+		} //else if(e.getSource() == login.joinBtn) {
+//			login.setVisible(false);
+//			setVisible(true);
+//			cp.card.show(cp, "JOIN");
+//		} else if(e.getSource() == login.cancelBtn) {
+//			System.exit(0);
+//		}
 		
 	}
 
