@@ -30,7 +30,7 @@ public class RecipeDAO {
 		List<RecipeVO> list = new ArrayList<RecipeVO>();
 		
 		try {
-			conn = db.getconntion();
+			conn = db.getConnection();
 			String sql = "SELECT no, name, type, poster "
 					+ "FROM food "
 					+ "ORDER BY no ASC "
@@ -66,7 +66,7 @@ public class RecipeDAO {
 		int total = 0;
 		
 		try {
-			conn = db.getconntion();
+			conn = db.getConnection();
 			String sql = "SELECT CEIL(COUNT(*) / " + ROWSIZE + ") FROM food";
 			ps = conn.prepareStatement(sql);
 			ResultSet rs = ps.executeQuery();

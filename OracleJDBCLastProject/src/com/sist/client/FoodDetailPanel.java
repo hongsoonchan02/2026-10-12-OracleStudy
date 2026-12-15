@@ -1,34 +1,29 @@
 package com.sist.client;
-import java.awt.Image;
-import java.awt.event.ActionEvent;
-import java.awt.event.ActionListener;
+import java.awt.*;
+import java.awt.event.*;
 import java.net.URI;
 import java.net.URL;
 
-import javax.swing.ImageIcon;
-import javax.swing.JButton;
-import javax.swing.JLabel;
-import javax.swing.JPanel;
-import javax.swing.JScrollPane;
-import javax.swing.JTextPane;
+import javax.swing.*;
 
 import com.sist.commons.ImageChange;
-import com.sist.vo.FoodVO;
+import com.sist.dao.*;
+import com.sist.vo.*;
 public class FoodDetailPanel extends JPanel
 implements ActionListener
 {
-     JLabel poster;
-     JLabel nameLa,typeLa,phoneLa,addressLa,scoreLa,
+      JLabel poster;
+      JLabel nameLa,typeLa,phoneLa,addressLa,scoreLa,
             timeLa,parkingLa,priceLa;
-     JLabel name,type,phone,address,score,
+      JLabel name,type,phone,address,score,
             time,parking,price;
-     JLabel themeLa;
-     JTextPane themeTa,contentTa;
-     JButton b1,b2,b3;
-     int mode=0;
-     ControllerPanel cp;
+      JLabel themeLa;
+      JTextPane themeTa,contentTa;
+      JButton b1,b2,b3;
+      int mode=0;
+      ControllerPanel cp;
       public FoodDetailPanel(ControllerPanel cp)
-     {
+      {
     	 this.cp=cp;
     	 setLayout(null);
     	 
@@ -120,15 +115,15 @@ implements ActionListener
     	 
      }
       // mode => 어떤 화면 이동 : Home / Find / Reserve
-      public void detailPrint(int mode, FoodVO vo) {
-    	  
-    	  this.mode = mode;
-    	  
-    	  try {
-    		  URI uri = new URI("http://www.menupan.com" + vo.getPoster());
-    		  URL url = uri.toURL();
-    		  Image img =
-    				  ImageChange.getImage(new ImageIcon(url), 300, 500);
+      public void detailPrint(int mode,FoodVO vo)
+      {
+    	  this.mode=mode;
+    	  try
+    	  {
+    		  URI uri=new URI("http://www.menupan.com"+vo.getPoster());
+    		  URL url=uri.toURL();
+    		  Image img=
+    				 ImageChange.getImage(new ImageIcon(url), 300, 500);
     		  poster.setIcon(new ImageIcon(img));
     		  name.setText(vo.getName());
     		  type.setText(vo.getType());
@@ -140,19 +135,16 @@ implements ActionListener
     		  themeTa.setText(vo.getTheme());
     		  contentTa.setText(vo.getContent());
     		  score.setText(String.valueOf(vo.getScore()));
-    	  } catch(Exception e) {
-    		  e.printStackTrace();
-    	  }
-    	  
+    				  
+    	  }catch(Exception ex){}
       }
-      
 	  @Override
 	  public void actionPerformed(ActionEvent e) {
 		// TODO Auto-generated method stub
-		if(e.getSource() == b3) {
-			
+		if(e.getSource()==b3)
+		{
 			cp.hp.topPrint();
-			cp.card.show(cp, "HOME");
+			cp.cardChange("HOME");
 		}
 	  }
     }

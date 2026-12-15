@@ -23,7 +23,7 @@ public class DBUtil {
 	// 설정 파일 => XML (Mybatis / Spring)
 	//                             | xml 소스 많다 => 설정을 자동으로 해주는게 Boot
 	// 연결
-	public Connection getconntion() {
+	public Connection getConnection() {
 		
 		try {
 			conn = DriverManager.getConnection(URL, "hr", "happy");

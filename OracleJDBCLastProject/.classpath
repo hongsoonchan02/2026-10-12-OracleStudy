@@ -10,5 +10,6 @@
 	<classpathentry kind="lib" path="C:/Users/sist9/Downloads/lombok-1.18.48.jar"/>
 	<classpathentry kind="lib" path="C:/Users/sist9/Downloads/ojdbc11-21.23.0.0.jar"/>
 	<classpathentry kind="lib" path="C:/Users/sist9/Downloads/jsoup-1.23.2.jar"/>
+	<classpathentry kind="lib" path="C:/Users/sist9/Downloads/mybatis-3.6.0.jar"/>
 	<classpathentry kind="output" path="bin"/>
 </classpath>

@@ -1,21 +1,15 @@
 package com.sist.client;
-import java.awt.Font;
-import java.awt.event.ActionEvent;
-import java.awt.event.ActionListener;
+import java.util.*;
+import javax.swing.*;
 
-import javax.swing.ButtonGroup;
-import javax.swing.JButton;
-import javax.swing.JComboBox;
-import javax.swing.JFrame;
-import javax.swing.JLabel;
-import javax.swing.JPanel;
-import javax.swing.JPasswordField;
-import javax.swing.JRadioButton;
-import javax.swing.JScrollPane;
-import javax.swing.JTextArea;
-import javax.swing.JTextField;
-public class JoinPanel extends JPanel implements ActionListener {
-	
+import com.sist.dao.MemberDAO;
+import com.sist.vo.MemberVO;
+
+import java.awt.*;
+import java.awt.event.*;
+public class JoinPanel extends JPanel
+implements ActionListener
+{
     JLabel tLa,iLa,pLa1,nLa,sLa,bLa,pLa,aLa1,aLa2,telLa,cLa,eLa;
     JTextField idtf,nametf,birthtf,posttf,addrtf1,addrtf2,teltf,emailtf;
     JTextArea cta;
@@ -24,10 +18,13 @@ public class JoinPanel extends JPanel implements ActionListener {
     JComboBox box;
     JPasswordField pf;
     ControllerPanel cp;
-    
+    IdCheckForm icf;
+    PostFindForm pff;
     public JoinPanel(ControllerPanel cp)
     {
-    	this.cp = cp;
+    	icf=new IdCheckForm(this);
+    	pff=new PostFindForm(this);
+    	this.cp=cp;
     	setLayout(null);
     	tLa=new JLabel("회원 가입",JLabel.CENTER);
     	tLa.setFont(new Font("맑은 고딕",Font.BOLD,35));
@@ -117,6 +114,7 @@ public class JoinPanel extends JPanel implements ActionListener {
     	
     	addrtf1=new JTextField();
     	addrtf1.setBounds(265, 325, 450, 30);
+    	addrtf1.setEnabled(false);
     	add(addrtf1);
     	
     	aLa2=new JLabel("상세주소",JLabel.RIGHT);
@@ -146,7 +144,7 @@ public class JoinPanel extends JPanel implements ActionListener {
     	
     	cta=new JTextArea();
     	JScrollPane js=new JScrollPane(cta);
-    	js.setBounds(265, 430, 450, 100);
+    	js.setBounds(265, 430, 450,100);
     	add(js);
     	
     	b3=new JButton("회원가입");
@@ -164,15 +162,100 @@ public class JoinPanel extends JPanel implements ActionListener {
     	b3.addActionListener(this);
     	b4.addActionListener(this);
     }
-
 	@Override
 	public void actionPerformed(ActionEvent e) {
 		// TODO Auto-generated method stub
-		
-		if(e.getSource() == b4) {
-			
-			cp.card.show(cp, "HOME");
-		}
-		
+	    if(e.getSource()==b4)
+	    {
+	    	cp.cardChange("HOME");
+	    }
+	    else if(e.getSource()==b1)
+	    {
+	    	icf.tf.setText("");
+	        icf.setVisible(true);	
+	    }
+	    else if(e.getSource()==b2)
+	    {
+	    	pff.tf.setText("");
+	    	pff.setVisible(true);
+	    }
+	    else if(e.getSource()==b3)
+	    {
+	    	// id , pwd , name , sex , email , post , addr1, addr2 
+	    	// phone , content 
+	    	String id=idtf.getText();
+	    	if(id.trim().length()<1)
+	    	{
+	    		JOptionPane.showMessageDialog(this, "아이디중복체크를 하세요");
+	    		return;
+	    	}
+	    	String pwd=String.valueOf(pf.getPassword());
+	    	if(pwd.trim().length()<1)
+	    	{
+	    		pf.requestFocus();
+	    		return;
+	    	}
+	    	String name=nametf.getText();
+	    	if(name.trim().length()<1)
+	    	{
+	    		nametf.requestFocus();
+	    		return;
+	    	}
+	    	String sex="";
+	    	if(rb1.isSelected())
+	    	{
+	    		sex="남자";
+	    	}
+	    	else
+	    	{
+	    		sex="여자";
+	    	}
+	    	String birthday=birthtf.getText();
+	    	if(birthday.trim().length()<1)
+	    	{
+	    		// 2000-01-20
+	    		birthtf.requestFocus();
+	    		return;
+	    	}
+	    	String email=emailtf.getText();
+	    	String post=posttf.getText();
+	    	if(post.trim().length()<1)
+	    	{
+	    		JOptionPane.showMessageDialog(this, "우편번호를 검색하세요");
+	    		return;
+	    	}
+	    	String addr1=addrtf1.getText();
+	    	String addr2=addrtf2.getText();
+	    	
+	    	String phone=teltf.getText();
+	    	
+	    	String content=cta.getText();
+	    	
+	    	MemberVO vo=new MemberVO();
+	    	vo.setId(id);
+	    	vo.setName(name);
+	    	vo.setPwd(pwd);
+	    	vo.setSex(sex);
+	    	vo.setEmail(email);
+	    	vo.setPost(post);
+	    	vo.setBirthday(birthday);
+	    	vo.setAddr1(addr1);
+	    	vo.setAddr2(addr2);
+	    	vo.setPhone(phone);
+	    	vo.setContent(content);
+	    	
+	    	MemberDAO dao=MemberDAO.getInstance();
+	    	int res=dao.memberInsert(vo);
+	    	if(res==0)
+	    	{
+	    		JOptionPane.showMessageDialog(this, "회원가입에 실패하셨습니다");
+	    	}
+	    	else
+	    	{
+	    		JOptionPane.showMessageDialog(this, "회원가입에 성공하셨습니다");
+	    		cp.cardChange("LOGIN");
+	    	}
+	    	
+	    }
 	}
 }

@@ -1,28 +1,15 @@
 package com.sist.client;
-//Image , Layout
-import java.awt.Image;
-import java.awt.event.ActionEvent;
-import java.awt.event.ActionListener;
-import java.awt.event.MouseEvent;
-import java.awt.event.MouseListener;
+import javax.swing.*;
+import javax.swing.table.*;
+import java.awt.*;//Image , Layout
+import java.awt.event.*;
 import java.net.URI;
 import java.net.URL;
-import java.util.List;
 
-import javax.swing.ImageIcon;
-import javax.swing.JButton;
-import javax.swing.JComboBox;
-import javax.swing.JLabel;
-import javax.swing.JPanel;
-import javax.swing.JScrollPane;
-import javax.swing.JTable;
-import javax.swing.JTextField;
-import javax.swing.table.DefaultTableModel;
-import javax.swing.table.TableColumn;
-
+import com.sist.vo.*;
 import com.sist.commons.ImageChange;
-import com.sist.dao.FoodDAO;
-import com.sist.vo.FoodVO;
+import com.sist.dao.*;
+import java.util.List;
 // => 서버 연동 (X) 
 public class FoodFindPanel extends JPanel
 implements ActionListener,MouseListener
@@ -35,16 +22,16 @@ implements ActionListener,MouseListener
      JButton b;// 검색 
      TableColumn column;
      FoodDAO dao=FoodDAO.getInstance();
-     JComboBox<String> box = new JComboBox<String>();
+     JComboBox<String> box=new JComboBox<String>();
      
-     JButton prev, next;
-     JLabel la = new JLabel("0 page / 0 pages");
+     JButton prev,next;
+     JLabel la=new JLabel("0 page / 0 pages");
      
-     int curpage = 1;
-     int totalpage = 0;
-     String[] category = {"name", "type", "address"};
+     int curpage=1;
+     int totalpage=0;
+     String[] category={"name","type","address"};
      
-     String cate = "", fd = "";
+     String cate="",fd="";
      public FoodFindPanel(ControllerPanel cp)
      {
     	 this.cp=cp;
@@ -65,7 +52,7 @@ implements ActionListener,MouseListener
 				// TODO Auto-generated method stub
 				return getValueAt(0, columnIndex).getClass();
 			}
-    		    	 };
+    	 };
     	 table=new JTable(model);
     	 table.setRowHeight(40);
     	 table.getTableHeader().setReorderingAllowed(false);
@@ -102,13 +89,13 @@ implements ActionListener,MouseListener
     	 
     	 js1.setBounds(20, 60, 800, 450);
     	 
-    	 add(tf); add(b); add(box);
+    	 add(tf); add(b); add(box); 
     	 add(js1);
     	 
-    	 prev = new JButton("이전");
-    	 next = new JButton("다음");
-    	 JPanel p = new JPanel();
-    	 p.add(prev); p.add(la); p.add(next);
+    	 prev=new JButton("이전");
+    	 next=new JButton("다음");
+    	 JPanel p=new JPanel();
+    	 p.add(prev); p.add(la);p.add(next);
     	 
     	 p.setBounds(20, 520, 800, 35);
     	 add(p);
@@ -123,56 +110,56 @@ implements ActionListener,MouseListener
      }
 	@Override
 	public void actionPerformed(ActionEvent e) {
-		
-		if(e.getSource() == b || e.getSource() == tf) {
-			
-			fd = tf.getText();
-			
-			if(fd.trim().length() < 1) {
-				
+		if(e.getSource()==b || e.getSource()==tf)
+		{
+			fd=tf.getText();
+			if(fd.trim().length()<1)
+			{
 				tf.requestFocus();
 				return;
 			}
+			int index=box.getSelectedIndex();
+			cate=category[index];
+			curpage=1;
+			print(cate,fd);
 			
-			int index = box.getSelectedIndex();
-			cate = category[index];
-			curpage = 1;
-			print(cate, fd);
-			
-		} else if(e.getSource() == prev) {
-			
-			if(curpage > 1) {
+		}
+		else if(e.getSource()==prev)
+		{
+			if(curpage>1)
+			{
 				curpage--;
-				print(cate, fd);
+				print(cate,fd);
 			}
-		} else if(e.getSource() == next) {
-			
-			if(curpage < totalpage) {
-				
-				curpage ++;
+		}
+		else if(e.getSource()==next)
+		{
+			if(curpage<totalpage)
+			{
+				curpage++;
 				print(cate, fd);
 			}
 		}
 	}
-	public void print(String cate, String fd) {
-		
-		List<FoodVO> list = dao.foodFindData(curpage, cate, fd);
-		for(int i = model.getRowCount() - 1; i >= 0; i--) {
-			
+	public void print(String cate,String fd)
+	{
+		List<FoodVO> list=dao.foodFindData(curpage, cate, fd);
+		for(int i=model.getRowCount()-1;i>=0;i--)
+		{
 			model.removeRow(i);
 		}
 		
-		// 데이터 출력
-		for(FoodVO vo : list) {
-			
-			try {
-				URI uri = new URI("http://www.menupan.com" + vo.getPoster());
-				URL url = uri.toURL();
+		// 데이터 출력 
+		for(FoodVO vo:list)
+		{
+			try
+			{
+				URI uri=new URI("http://www.menupan.com"+vo.getPoster());
+				URL url=uri.toURL();
 				
-				Image img = ImageChange.getImage(
+				Image img=ImageChange.getImage(
 						new ImageIcon(url), 35, 35);
-				Object[] obj = {
-					
+				Object[] obj={
 					vo.getNo(),
 					new ImageIcon(img),
 					vo.getName(),
@@ -182,15 +169,15 @@ implements ActionListener,MouseListener
 				};
 				
 				model.addRow(obj);
-			} catch(Exception e) {
-				
-			}
+			}catch(Exception ex) {}
 		}
-		totalpage = dao.foodFindTotalPage(cate, fd);
-		la.setText(curpage + " page / " + totalpage + " pages");
+		totalpage=dao.foodFindTotalPage(cate, fd);
+		la.setText(curpage+" page / "+totalpage+" pages");
 	}
+	@Override
 	public void mouseClicked(MouseEvent e) {
-			}
+		
+	}
 	@Override
 	public void mousePressed(MouseEvent e) {
 		// TODO Auto-generated method stub

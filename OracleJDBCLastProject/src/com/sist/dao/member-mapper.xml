@@ -1,0 +1,91 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<!-- 
+	PreparedStatement / ResultSet
+	
+	JDBC
+	  = Driver등록
+	  = 연결 / 해제 = Config.xml
+	  = SQL 전송
+	  = 결과값 받기  = mapper.xml  
+ -->
+ <!-- 
+		ID       NOT NULL VARCHAR2(20)  
+		PWD      NOT NULL VARCHAR2(10)  
+		NAME     NOT NULL VARCHAR2(51)  
+		SEX               CHAR(6)       
+		BIRTHDAY NOT NULL VARCHAR2(30)  
+		EMAIL             VARCHAR2(50)  
+		POST     NOT NULL VARCHAR2(7)   
+		ADDR1    NOT NULL VARCHAR2(350) 
+		ADDR2             VARCHAR2(100) 
+		PHONE             VARCHAR2(13)  
+		CONTENT  NOT NULL CLOB          
+		ADMIN             CHAR(1)       
+		REGDATE           DATE   
+  -->
+<mapper namespace="com.sist.dao.member-mapper">
+	<!-- 
+	public void memberInsert(MemberVO vo) {
+		
+		SQL문장
+	}
+	 -->
+	 <!-- 
+	 	map.put("memberInsert", "INSERT...")
+	  -->
+	<insert id="memberInsert" parameterType = "MemberVO">
+		INSERT INTO member VALUES(
+			#{id},
+			#{pwd},
+			#{name},
+			#{sex},
+			#{birthday},
+			#{email},
+			#{post},
+			#{addr1},
+			#{addr2},
+			#{phone},
+			#{content},
+			'n',
+			SYSDATE
+		)
+	</insert>
+	<!-- public int memberIdCount(String id) {
+		 
+		 }
+	 -->
+	<select id="memberIdCount" parameterType="String" resultType="int">
+		SELECT COUNT(*) FROM member
+		WHERE id = #{id}
+	</select>
+	<!-- public String memberGetPassword(String id) {
+			
+		 }
+	 -->
+	<select id="memberGetPassword" parameterType="String" resultType="String">
+		SELECT pwd FROM member
+		WHERE id = #{id}
+	</select>
+
+</mapper>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

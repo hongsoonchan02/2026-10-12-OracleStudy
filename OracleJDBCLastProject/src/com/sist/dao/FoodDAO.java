@@ -34,7 +34,7 @@ public class FoodDAO {
 		// 예외처리 => try~catch~finally / throws
 		try {
 			// 1. 연결
-			conn = db.getconntion();
+			conn = db.getConnection();
 			// 2. SQL 문장 생성
 			String sql = "SELECT no, name, type, poster "
 					+ "FROM food "
@@ -78,7 +78,7 @@ public class FoodDAO {
 		int total = 0;
 		
 		try {
-			conn = db.getconntion();
+			conn = db.getConnection();
 			String sql = "SELECT CEIL(COUNT(*) / " + ROWSIZE + ") FROM food";
 			ps = conn.prepareStatement(sql);
 			ResultSet rs = ps.executeQuery();
@@ -100,7 +100,7 @@ public class FoodDAO {
 		List<FoodVO> list = new ArrayList<FoodVO>();
 		
 		try {
-			conn = db.getconntion();
+			conn = db.getConnection();
 			String sql = "SELECT no, poster, name, hit "
 					+ "FROM (SELECT no, poster, name, hit "
 					+ "FROM food ORDER BY hit DESC) "
@@ -128,7 +128,7 @@ public class FoodDAO {
 		FoodVO vo = new FoodVO();
 		// 1. 조회수 증가
 		try {
-			conn = db.getconntion();
+			conn = db.getConnection();
 			String sql = "UPDATE food SET "
 					+ "hit = hit + 1 "
 					+ "WHERE no = ?";
@@ -171,7 +171,7 @@ public class FoodDAO {
 		List<FoodVO> list = new ArrayList<FoodVO>();
 		
 		try {
-			conn = db.getconntion();
+			conn = db.getConnection();
 			String sql = "SELECT no, poster, name, address, type, score "
 					+ "FROM food "
 					+ "WHERE " + category + " LIKE '%'||?||'%' "
@@ -210,7 +210,7 @@ public class FoodDAO {
 		int total = 0;
 		
 		try {
-			conn = db.getconntion();
+			conn = db.getConnection();
 			String sql = "SELECT CEIL(COUNT(*) / 20) "
 					+ "FROM food "
 					+ "WHERE " + category + " LIKE '%'||?||'%'";

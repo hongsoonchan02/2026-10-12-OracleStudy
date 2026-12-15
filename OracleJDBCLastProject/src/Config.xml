@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE configuration
+  PUBLIC "-//mybatis.org//DTD Config 3.0//EN"
+  "https://mybatis.org/dtd/mybatis-3-config.dtd">
+<!-- Connection -->
+<!-- 
+(properties?, settings?, typeAliases?, typeHandlers?, objectFactory?, objectWrapperFactory?, 
+ reflectorFactory?, plugins?, environments?, databaseIdProvider?, mappers?)
+ -->
+<configuration>
+	<!-- VO 등록 -->
+	<typeAliases>
+		<typeAlias type="com.sist.vo.MemberVO" alias="MemberVO"/>
+	</typeAliases>
+	<environments default="development">
+		<environment id="development">
+			<transactionManager type="JDBC">
+			</transactionManager>
+			<dataSource type="POOLED">
+				<property name="driver" value="oracle.jdbc.driver.OracleDriver"/>
+				<!-- Class.forName("oracle.jdbc.driver.OracleDriver") -->
+				<property name="url" value="jdbc:oracle:thin:@localhost:1521:XE"/>
+				<!-- conn = DriberManager.getConnection(url, username, password) -->
+				<property name="username" value="hr"/>
+				<property name="password" value="happy"/>
+			</dataSource>
+		</environment>
+	</environments>
+	<mappers>
+		<mapper resource = "com/sist/dao/member-mapper.xml"/>
+	</mappers>
+</configuration>
